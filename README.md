@@ -23,7 +23,7 @@ Run Python from the repository root so imports like `from src.scaling.setup…` 
 | `documents/description/` | Project description source, bibliography and PDF (`documents/description/history/`: older copies) |
 | `documents/abstract/` | One-page HPC allocation abstract |
 | `src/` | Student skeleton, five packages (see [`src/README.md`](src/README.md)): `src/scaling/` setup and datasets, `src/constraints/` axioms, certificates and guarantee, `src/search/` stage 0, residuals, soft SR (sole) and Algorithm 1, `src/modeling/` LM architecture and pretraining, `src/systems/` HPC profiling and deliverables pipeline |
-| `tests/` | Falsifiable tests mirroring the components: `tests/config/` (Python pin, CI parity with `make check`, README budget), `tests/constraints/`, `tests/scaling/`, `tests/scripts/` (LaTeX gate and build script tests with hostile fixtures), `tests/search/` |
+| `tests/` | Falsifiable tests mirroring the components: `tests/config/` (Python pin, CI parity with `make check`, README budget), `tests/constraints/`, `tests/scaling/`, `tests/scripts/` (LaTeX gate and build script tests with hostile fixtures; appendix naming in the committed PDF), `tests/search/` |
 | `scripts/` | LaTeX build and gate scripts (see [`scripts/README.md`](scripts/README.md)) |
 | `.github/workflows/` | CI quality gates and the own-runners guard |
 | `.agents/rules/` | Antigravity IDE workspace rules |

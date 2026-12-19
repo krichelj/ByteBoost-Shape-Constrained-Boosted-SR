@@ -29,6 +29,7 @@ types = [
     "types-PyYAML>=6.0",
 ]
 test = [
+    "pypdf>=5.0",
     "pytest>=8.0.0",
     "pytest-xdist>=3.6",
     "pyyaml>=6.0",
