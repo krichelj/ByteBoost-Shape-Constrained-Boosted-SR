@@ -25,11 +25,17 @@ src/              # student skeleton, five packages (see src/README.md)
   search/         # sec:boosting, sec:algorithm, sec:soft
   modeling/       # sec:models, Neocortex pretraining
   systems/        # AMA27/HPC profiling, deliverables pipeline
-scripts/
+tests/            # pytest suite mirroring the components (config/, constraints/, scaling/, scripts/, search/)
+scripts/          # see scripts/README.md
   compile.sh      # build the description and abstract PDFs
   check-latex.sh  # from-scratch warning-strict check of both documents
+.github/workflows/  # ci.yml (every make check target) + own-runners-guard.yml
 Makefile          # wraps scripts/compile.sh (+ make check)
+pyproject.toml    # uv project, dependency groups, mypy and pytest config
+.python-version   # pinned interpreter; must equal [tool.mypy] python_version
 ```
+
+README.md's `## Structure` table is the layout map that the repo-structure gate checks: keep it in step with the tree.
 
 ## Build commands
 

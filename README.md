@@ -15,31 +15,22 @@ Implement the method in [`src/`](src/), organized into five packages (`scaling`,
 
 Run Python from the repository root so imports like `from src.scaling.setup…` resolve.
 
-## Repository layout
+## Structure
 
-```
-documents/description/   # LaTeX source, bibliography, committed PDF (history/: older copies)
-documents/abstract/      # one-page HPC allocation abstract
-src/                     # student skeleton (5 packages, see src/README.md)
-  scaling/               # setup + datasets
-  constraints/           # axioms, certificates, guarantee
-  search/                # stage-0 / residuals / soft SR (sole) / Algorithm 1
-  modeling/              # LM architecture + pretraining
-  systems/               # HPC profiling + deliverables pipeline
-tests/                   # falsifiable tests mirroring component structure
-  config/                # Python pin, CI parity with make check, README budget
-  constraints/           # interval arithmetic and certificate tests
-  scaling/               # constants and domain configuration tests
-  scripts/               # LaTeX gate and build script tests (hostile fixtures)
-  search/                # operator set and tree tests
-scripts/                 # compile.sh, check-latex.sh
-.github/workflows/       # GitHub Actions CI quality gates
-.agents/rules/           # Antigravity IDE workspace rules
-Makefile                 # make (both PDFs) / make check (LaTeX + Python + pre-commit)
-pyproject.toml           # uv project definitions and dependency groups
-ruff.toml                # pinned Ruff lint and format configurations
-AGENTS.md                # operational rules for AI coding assistants
-```
+| Path | What it holds |
+|---|---|
+| `documents/` | The LaTeX deliverables, each with its committed PDF |
+| `documents/description/` | Project description source, bibliography and PDF (`documents/description/history/`: older copies) |
+| `documents/abstract/` | One-page HPC allocation abstract |
+| `src/` | Student skeleton, five packages (see [`src/README.md`](src/README.md)): `src/scaling/` setup and datasets, `src/constraints/` axioms, certificates and guarantee, `src/search/` stage 0, residuals, soft SR (sole) and Algorithm 1, `src/modeling/` LM architecture and pretraining, `src/systems/` HPC profiling and deliverables pipeline |
+| `tests/` | Falsifiable tests mirroring the components: `tests/config/` (Python pin, CI parity with `make check`, README budget), `tests/constraints/`, `tests/scaling/`, `tests/scripts/` (LaTeX gate and build script tests with hostile fixtures), `tests/search/` |
+| `scripts/` | LaTeX build and gate scripts (see [`scripts/README.md`](scripts/README.md)) |
+| `.github/workflows/` | CI quality gates and the own-runners guard |
+| `.agents/rules/` | Antigravity IDE workspace rules |
+
+Top-level files: `Makefile` (`make` builds both PDFs, `make check` runs LaTeX, Python and pre-commit
+gates), `pyproject.toml` (uv project and dependency groups), `.python-version` (the pinned
+interpreter), `ruff.toml` (pinned Ruff settings), `AGENTS.md` (rules for AI coding assistants).
 
 ## Setup and environment
 

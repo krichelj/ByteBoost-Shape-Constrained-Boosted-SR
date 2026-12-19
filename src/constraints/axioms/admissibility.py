@@ -66,7 +66,7 @@ A scaling-law approximant ``L̂`` is *admissible* (``L̂ ∈ S``) when it satisf
     Joint-floor positivity ``L_∞ > 0`` already forces ``L̂ > 0`` on ``ℍ̃``, so a
     separate positivity axiom is unnecessary.
 
-(A4) **Asymptotic power-law decay** (eq. powerlaw-bb).
+(A4) **Asymptotic power-law decay** (``sec:axioms``, A4).
     Relative to the marginal floor,
     ``lim_{t→∞} log(L̂(h)|_{x=t} − L^∞_x) / log t = c_x`` for some ``c_x < 0``.
     The excess is eventually positive (log defined) when the marginal floor is
