@@ -1,14 +1,18 @@
-.PHONY: all description pdf clean check-latex lint format types test check
+.PHONY: all description abstract pdf clean check-latex lint format types test precommit check
 
 SHELL := /bin/bash
 
-all description pdf:
-	bash scripts/compile.sh description
+all pdf:
+	bash scripts/compile.sh all
+
+description abstract:
+	bash scripts/compile.sh $@
 
 clean:
 	bash scripts/compile.sh clean
 
-# From-scratch LaTeX quality gate (0 errors, 0 warnings, 0 overfull boxes).
+# From-scratch LaTeX quality gate over both documents (0 errors, 0 warnings,
+# 0 overfull boxes).
 check-latex:
 	bash scripts/check-latex.sh
 
@@ -24,8 +28,15 @@ format:
 types:
 	uv run mypy src/ tests/
 
+# The LaTeX fixtures dominate (each a few seconds); more than 8 workers costs
+# more in start-up than the suite takes.
 test:
-	uv run pytest -v
+	uv run pytest -n auto --maxprocesses 8 -v
 
-# Run all quality gates (LaTeX + Python)
-check: check-latex lint types test
+# The same hooks the local pre-commit runs (shellcheck, whitespace, YAML/TOML,
+# private keys, large files), so local hooks and CI agree.
+precommit:
+	uv run pre-commit run --all-files --show-diff-on-failure
+
+# Run all quality gates (LaTeX + Python + pre-commit hooks); CI runs each one.
+check: check-latex lint types test precommit

@@ -26,9 +26,12 @@ lint = [
 ]
 types = [
     "mypy==2.3.1",
+    "types-PyYAML>=6.0",
 ]
 test = [
     "pytest>=8.0.0",
+    "pytest-xdist>=3.6",
+    "pyyaml>=6.0",
 ]
 dev = [
     { include-group = "lint" },

@@ -26,22 +26,25 @@ src/              # student skeleton, five packages (see src/README.md)
   modeling/       # sec:models, Neocortex pretraining
   systems/        # AMA27/HPC profiling, deliverables pipeline
 scripts/
-  compile.sh      # build the description PDF
-  check-latex.sh  # optional from-scratch warning-strict check
+  compile.sh      # build the description and abstract PDFs
+  check-latex.sh  # from-scratch warning-strict check of both documents
 Makefile          # wraps scripts/compile.sh (+ make check)
 ```
 
 ## Build commands
 
 ```bash
-bash scripts/compile.sh          # project description PDF
-bash scripts/compile.sh clean    # remove aux files; keeps PDF
+bash scripts/compile.sh              # both PDFs
+bash scripts/compile.sh description  # project description PDF
+bash scripts/compile.sh abstract     # HPC allocation abstract PDF
+bash scripts/compile.sh clean        # remove aux files; keeps PDFs
 ```
 
-Or: `make` / `make clean` / `make check` (wrappers around the scripts).
-`make check` is an optional from-scratch quality gate (no errors or warnings).
+Or: `make` / `make description` / `make abstract` / `make clean` / `make check`.
+`make check` is the required gate (LaTeX of both documents from scratch with no errors or warnings,
+ruff, mypy, pytest, pre-commit hooks); CI runs each of its targets as a step.
 
-Requires a standard TeX Live / MacTeX install. After editing the `.tex` file, rebuild and commit the updated PDF alongside the source, since the PDF is a tracked deliverable.
+Requires a standard TeX Live / MacTeX install. After editing a `.tex` file, rebuild and commit the updated PDF alongside the source, since both PDFs are tracked deliverables.
 
 ## Document
 
