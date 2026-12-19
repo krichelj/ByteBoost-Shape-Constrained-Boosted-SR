@@ -67,7 +67,7 @@
 \vspace{6pt}
 
 \section{Field of science}\label{sec:field}
-Computer Science: Machine Learning and Artificial Intelligence, specifically the foundations of large language models (neural scaling laws) and interpretable machine learning via symbolic regression. Secondary field: High-Performance Computing and computer architecture (cross-platform performance characterization).
+Computer Science: Machine Learning and Artificial Intelligence, specifically the foundations of large language models (neural scaling laws) and interpretable machine learning via symbolic regression. Secondary field: High-Performance Computing and computer architecture (cross-platform \mbox{performance}~characterization).
 
 \section{Abstract / summary}\label{sec:abstract}
 
@@ -84,6 +84,7 @@ The project has two computational bottlenecks. Model training will use Cerebras 
 Deliverables will include a certified scaling-law formula fitted to our training data, an open-source discovery library, and a concise methods report (\cref{sec:deliverables}). An initial set of trained models is already public (\cref{sec:datasets}).
 
 \section{Key requirements}\label{sec:requirements}
+The requirements are the requested testbed hardware (\cref{sec:testbeds}), the public scaling-law baselines (\cref{sec:baselines}), the software and tools (\cref{sec:software}), and the models and datasets (\cref{sec:models,sec:datasets}).
 
 \subsection{Testbed hardware (requested)}\label{sec:testbeds}
 \codeRef{\pyDir{src/modeling/training}, \pyDir{src/systems/hpc}, \pyDir{src/search}}
@@ -131,7 +132,7 @@ $\calH = \{h_1, \ldots, h_m\}$ a finite set of remaining hyperparameters
 (in the concrete 4D grid used here, weight decay and learning rate); see also \cref{sec:notation}.
 For each coordinate $h \in \{N, D\} \cup \calH$, let $H_h$ be its finite set of
 admissible values and $\phi_h \colon H_h \to \bbR_{>0}$ a strictly monotone
-preprocessing map; write $\phi_i \coloneqq \phi_{h_i}$ for brevity.
+preprocessing map; let $\phi_i \coloneqq \phi_{h_i}$ for brevity.
 In the search implementation, genetic-programming features are the logarithms
 $\log\phi_h(h)$ (so stage corrections are fit in log-coordinates and mapped back
 to raw-scale derivatives by the chain rule; \cref{sec:certificates}).
@@ -207,13 +208,13 @@ in~(A1)--(A2) and the limits in~(A3)--(A4) are well-defined.
     separate positivity axiom is unnecessary.
     \item \textbf{Asymptotic power-law decay}~\citep{hestness2017scaling,kaplan2020scaling,hoffmann2022chinchilla}.
     Relative to the marginal floor~\eqref{eq:margfloor-bb},
-    \begin{equation}\label{eq:powerlaw-bb}
+    \begin{equation*}
         \lim_{t\to\infty}
         \frac{\log\bigl(\Lhat(\mathbf{h})\big|_{x=t}
             - L^{\infty}_{x}\bigr)}{\log t}
         \;=\; c_x
         \qquad\text{for some } c_x < 0.
-    \end{equation}
+    \end{equation*}
     The excess $\Lhat(\mathbf{h})|_{x=t}-L^{\infty}_{x}$ is eventually positive (so the
     logarithm is defined) whenever the limit in~(A3)(ii) is approached from above,
     which follows from~(A1) when the floor is not attained at finite~$t$.
@@ -504,6 +505,7 @@ where $L^{\infty}_{x}$ is the marginal floor of $\Lhat^{(j)}$ along~$x$ (equal t
 Boosting therefore improves fit \emph{without} corrupting the interpretable constants researchers actually quote (proofs in \cref{sec:guarantee-proof,sec:soft-proof}).
 
 \section{Additional information}\label{sec:additional}
+This section covers the invitation to collaborators (\cref{sec:collaborators}) and the deliverables (\cref{sec:deliverables}).
 
 \subsection{Collaborators welcome}\label{sec:collaborators}
 \codeRef{\pyDir{src/modeling} (modeling); \pyDir{src/search}, \pyDir{src/systems/hpc} (search)}
@@ -526,6 +528,9 @@ Notation, the description$\leftrightarrow$skeleton map, and the formal proofs ap
 
 \clearpage
 \appendix
+% Current cleveref names appendix (sub)sections "Section"; keep "Appendix".
+\crefalias{section}{appendix}
+\crefalias{subsection}{subappendix}
 
 \section{Notation}\label{sec:notation}
 Symbols used in \cref{sec:method} (and pointed to from the student stubs of \cref{sec:code-map}).
