@@ -144,13 +144,33 @@ def _mini_repo(repo_root: Path, tmp_path: Path) -> Path:
     return tmp_path
 
 
-def test_compile_abstract_builds_its_pdf(repo_root: Path, tmp_path: Path) -> None:
+DESC_PDF = Path("documents/description/byteboost_project_description.pdf")
+ABS_PDF = Path("documents/abstract/byteboost_abstract.pdf")
+
+
+@pytest.mark.parametrize(
+    ("target", "built", "untouched"),
+    [
+        pytest.param("abstract", [ABS_PDF], [DESC_PDF], id="abstract"),
+        pytest.param("description", [DESC_PDF], [ABS_PDF], id="description"),
+        pytest.param("all", [DESC_PDF, ABS_PDF], [], id="all"),
+    ],
+)
+def test_compile_target_builds_exactly_its_pdfs(
+    repo_root: Path, tmp_path: Path, target: str, built: list[Path], untouched: list[Path]
+) -> None:
+    """Each build target writes its PDFs and leaves the other document alone."""
     mini = _mini_repo(repo_root, tmp_path)
-    pdf = mini / "documents" / "abstract" / "byteboost_abstract.pdf"
-    pdf.unlink()
-    result = _run(mini / "scripts" / "compile.sh", "abstract")
+    for rel in built:
+        (mini / rel).unlink()
+    for rel in untouched:
+        (mini / rel).write_bytes(b"sentinel")
+    result = _run(mini / "scripts" / "compile.sh", target)
     assert result.returncode == 0, result.stdout[-2000:]
-    assert pdf.is_file() and pdf.read_bytes().startswith(b"%PDF")
+    for rel in built:
+        assert (mini / rel).read_bytes().startswith(b"%PDF"), rel
+    for rel in untouched:
+        assert (mini / rel).read_bytes() == b"sentinel", f"{target} rebuilt {rel}"
 
 
 def test_compile_clean_removes_aux_and_keeps_pdfs(repo_root: Path, tmp_path: Path) -> None:
