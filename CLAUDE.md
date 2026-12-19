@@ -30,6 +30,7 @@ scripts/          # see scripts/README.md
   compile.sh      # build the description and abstract PDFs
   check-latex.sh  # from-scratch warning-strict check of both documents
 .github/workflows/  # ci.yml (every make check target) + own-runners-guard.yml
+.tasks/           # task board: board.json ledger + rendered dashboard.html (tasks-jira)
 Makefile          # wraps scripts/compile.sh (+ make check)
 pyproject.toml    # uv project, dependency groups, mypy and pytest config
 .python-version   # pinned interpreter; must equal [tool.mypy] python_version

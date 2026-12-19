@@ -1,0 +1,42 @@
+{
+  "created": "2026-12-19T13:15:08-0500",
+  "jira": {
+    "linked": false,
+    "project": "",
+    "site": ""
+  },
+  "key": "BSCBS",
+  "repo": "krichelj/ByteBoost-Shape-Constrained-Boosted-SR",
+  "schema": 1,
+  "tasks": [
+    {
+      "added": "2026-12-19T13:15:14-0500",
+      "announced": false,
+      "completed": "2026-12-19T13:15:14-0500",
+      "created": "2026-12-19T13:15:14-0500",
+      "detail": "Repo audit in three PRs: pin Python 3.12 so mypy parses numpy stubs; CI runs every make check target and the LaTeX gate covers the abstract; structure map, scripts/README and description fixes.",
+      "evidence": "Merged PRs: https://github.com/krichelj/ByteBoost-Shape-Constrained-Boosted-SR/pull/10 (pin Python), https://github.com/krichelj/ByteBoost-Shape-Constrained-Boosted-SR/pull/11 (CI gate), https://github.com/krichelj/ByteBoost-Shape-Constrained-Boosted-SR/pull/12 (structure docs); merge commits e4ab89f, bbb57a1, 0580514 on main.",
+      "files": [
+        ".python-version",
+        "pyproject.toml",
+        ".github/workflows/ci.yml",
+        "scripts/check-latex.sh",
+        "README.md",
+        "scripts/README.md",
+        "documents/description"
+      ],
+      "id": "BSCBS-B4A829",
+      "jira_key": "",
+      "kind": "Task",
+      "label": "code",
+      "label_fixed": true,
+      "seq": 1,
+      "session": "",
+      "started": "2026-12-19T13:15:14-0500",
+      "status": "done",
+      "title": "Audit the repo: pin Python, CI gate, structure docs",
+      "updated": "2026-12-19T13:15:35-0500"
+    }
+  ],
+  "updated": "2026-12-19T13:15:35-0500"
+}

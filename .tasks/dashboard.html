@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSCBS task board &middot; krichelj/ByteBoost-Shape-Constrained-Boosted-SR</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #0c0c0d; --card: #1a1918; --line: #2a2826;
+    --text: #e8e3d9; --mute: #9b958a; --accent: #4ea3d8;
+    --open: #9b958a; --prog: #4ea3d8; --block: #d8734e; --done: #6bbf73;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f4f1ea; --card: #fff; --line: #ddd6c8; --text: #1a1714; --mute: #6b665d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 24px 64px; background: var(--bg); color: var(--text);
+         font: 15px/1.6 ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .eyebrow { margin: 0 0 4px; color: var(--mute); font: 600 11px/1 ui-monospace, monospace;
+             letter-spacing: 0.18em; text-transform: uppercase; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+  .sub { margin: 0 0 28px; color: var(--mute); font-size: 13px; }
+  .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+           margin-bottom: 28px; }
+  .card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .card .n { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .card .k { color: var(--mute); font: 600 11px/1 ui-monospace, monospace;
+             letter-spacing: 0.14em; text-transform: uppercase; }
+  .bar { display: flex; height: 8px; overflow: hidden; border-radius: 999px; background: var(--line);
+         margin-bottom: 28px; }
+  .bar span { display: block; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+  caption { margin-bottom: 8px; color: var(--mute); font: 600 11px/1 ui-monospace, monospace;
+            letter-spacing: 0.14em; text-align: left; text-transform: uppercase; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left;
+           font-size: 13px; vertical-align: top; }
+  th { color: var(--mute); font-weight: 600; }
+  td.id, td.ev { font-family: ui-monospace, monospace; font-size: 12px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font: 600 11px/1.6 ui-monospace, monospace; }
+  .foot { color: var(--mute); font-size: 12px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="eyebrow">Task board</p>
+<h1>krichelj/ByteBoost-Shape-Constrained-Boosted-SR</h1>
+<p class="sub">1 task(s) &middot; board BSCBS &middot; updated 2026-12-19T13:15:35-0500 &middot; jira not linked</p>
+<div class="cards">
+<div class="card"><div class="n" style="color:var(--block)">0</div><div class="k">blocked</div></div>
+<div class="card"><div class="n" style="color:var(--prog)">0</div><div class="k">in-progress</div></div>
+<div class="card"><div class="n" style="color:var(--open)">0</div><div class="k">open</div></div>
+<div class="card"><div class="n" style="color:var(--done)">1</div><div class="k">done</div></div>
+<div class="card"><div class="n" style="color:var(--line)">0</div><div class="k">dropped</div></div>
+</div>
+<div class="bar">
+<span style="width:100.00%;background:var(--done)"></span>
+</div>
+
+
+
+<table><caption>done (1)</caption><thead><tr>
+<th>#</th><th>ID</th><th>Task</th><th>Completed</th><th>Status</th><th>Evidence</th><th>Jira</th>
+</tr></thead><tbody>
+<tr><td class="id">1</td><td class="id">BSCBS-B4A829</td><td>Audit the repo: pin Python, CI gate, structure docs<br><span class="foot">Repo audit in three PRs: pin Python 3.12 so mypy parses numpy stubs; CI runs every make check target and the LaTeX gate covers the abstract; structure map, scripts/README and description fixes.</span></td><td class="id">2026-12-19 13:15</td><td><span class="pill" style="color:var(--done)">done</span></td><td class="ev">Merged PRs: https://github.com/krichelj/ByteBoost-Shape-Constrained-Boosted-SR/pull/10 (pin Python), https://github.com/krichelj/ByteBoost-Shape-Constrained-Boosted-SR/pull/11 (CI gate), https://github.com/krichelj/ByteBoost-Shape-Constrained-Boosted-SR/pull/12 (structure docs); merge commits e4ab89f, bbb57a1, 0580514 on main.</td><td>-</td></tr>
+</tbody></table>
+
+<p class="foot">Ledger: .tasks/board.json. The ledger is the source of truth; Jira mirrors it, so this page renders with no credentials and no network.</p>
+</div>
+</body>
+</html>
