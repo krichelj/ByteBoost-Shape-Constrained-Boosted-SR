@@ -27,6 +27,7 @@ src/                     # student skeleton (5 packages, see src/README.md)
   modeling/              # LM architecture + pretraining
   systems/               # HPC profiling + deliverables pipeline
 tests/                   # falsifiable tests mirroring component structure
+  config/                # toolchain pins (.python-version vs mypy and CI)
   constraints/           # interval arithmetic and certificate tests
   scaling/               # constants and domain configuration tests
   scripts/               # build script and deliverable integrity tests
