@@ -27,6 +27,7 @@ Run Python from the repository root so imports like `from src.scaling.setup…` 
 | `scripts/` | LaTeX build and gate scripts (see [`scripts/README.md`](scripts/README.md)) |
 | `.github/workflows/` | CI quality gates and the own-runners guard |
 | `.agents/rules/` | Antigravity IDE workspace rules |
+| `.tasks/` | Task board: `board.json` ledger and the `dashboard.html` rendered from it |
 
 Top-level files: `Makefile` (`make` builds both PDFs, `make check` runs LaTeX, Python and pre-commit
 gates), `pyproject.toml` (uv project and dependency groups), `.python-version` (the pinned
