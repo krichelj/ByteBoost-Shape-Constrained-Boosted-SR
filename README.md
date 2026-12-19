@@ -27,15 +27,15 @@ src/                     # student skeleton (5 packages, see src/README.md)
   modeling/              # LM architecture + pretraining
   systems/               # HPC profiling + deliverables pipeline
 tests/                   # falsifiable tests mirroring component structure
-  config/                # toolchain pins (.python-version vs mypy and CI)
+  config/                # Python pin, CI parity with make check, README budget
   constraints/           # interval arithmetic and certificate tests
   scaling/               # constants and domain configuration tests
-  scripts/               # build script and deliverable integrity tests
+  scripts/               # LaTeX gate and build script tests (hostile fixtures)
   search/                # operator set and tree tests
 scripts/                 # compile.sh, check-latex.sh
 .github/workflows/       # GitHub Actions CI quality gates
 .agents/rules/           # Antigravity IDE workspace rules
-Makefile                 # make (pdf) / make check (LaTeX + Python suite)
+Makefile                 # make (both PDFs) / make check (LaTeX + Python + pre-commit)
 pyproject.toml           # uv project definitions and dependency groups
 ruff.toml                # pinned Ruff lint and format configurations
 AGENTS.md                # operational rules for AI coding assistants
@@ -51,7 +51,7 @@ uv sync --all-groups
 
 ## Quality gates and testing
 
-Run the full unified quality gate (LaTeX checks, Ruff lint/format, Mypy type-checking, and Pytest suite):
+Run the full quality gate (LaTeX checks of both documents, Ruff lint/format, Mypy type-checking, the Pytest suite and the pre-commit hooks). CI runs the same targets, one step each:
 
 ```bash
 make check
@@ -60,28 +60,24 @@ make check
 Individual component gates:
 
 ```bash
-make test         # or: uv run pytest -v
+make test         # or: uv run pytest -n auto --maxprocesses 8 -v
 make lint         # or: uv run ruff check . && uv run ruff format --check .
 make types        # or: uv run mypy src/ tests/
-make check-latex  # or: bash scripts/check-latex.sh
+make check-latex  # or: bash scripts/check-latex.sh  (both documents; pass .tex paths for others)
+make precommit    # or: uv run pre-commit run --all-files --show-diff-on-failure
 ```
 
-Pre-commit hooks are wired with `pre-commit`:
-
-```bash
-uv run pre-commit install
-uv run pre-commit run --all-files
-```
+To run the hooks on every commit as well: `uv run pre-commit install`.
 
 ## Build (LaTeX)
 
 ```bash
-bash scripts/compile.sh
-# or
-make
+bash scripts/compile.sh              # both PDFs (or: make)
+bash scripts/compile.sh description  # or: make description
+bash scripts/compile.sh abstract     # or: make abstract
 ```
 
-Requires a standard TeX Live / MacTeX install (`pdflatex`, `bibtex`, `latexmk`). Use `make clean` to remove aux files.
+Requires a standard TeX Live / MacTeX install (`pdflatex`, `bibtex`, `latexmk`). Use `make clean` to remove aux files. Both PDFs are tracked deliverables: rebuild and commit each with its `.tex`.
 
 ## Related
 

@@ -8,9 +8,10 @@ Guidance for AI agents working in the ByteBoost 2026 repository.
 2. **Quality Gates**:
    - Python linting: `uv run ruff check . && uv run ruff format --check .`
    - Static typing: `uv run mypy src/ tests/`
-   - Tests: `uv run pytest -v`
-   - LaTeX: `bash scripts/check-latex.sh` (0 errors, 0 warnings, 0 overfull boxes)
+   - Tests: `uv run pytest -n auto --maxprocesses 8 -v`
+   - LaTeX: `bash scripts/check-latex.sh` (description and abstract; 0 errors, 0 warnings, 0 overfull boxes)
    - Pre-commit: `uv run pre-commit run --all-files`
+   - All of the above: `make check` (CI runs each target as its own step)
 3. **Proof Discipline**: Every feature and claim must have a formal, falsifiable test in `tests/` with negative controls.
 4. **LaTeX & Proof Writing**:
    - Introduce objects with `Let` or `Define` (never `Fix`, `Put`, `Set`, `Write`, `Take`).
