@@ -70,7 +70,10 @@ check_one() {
   # messages resolve before the final log is inspected. -halt-on-error makes
   # hard errors fail the build immediately; warnings do NOT stop latexmk, so
   # they are parsed for explicitly below.
-  latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error "$doc.tex" \
+  # -norc: a user's ~/.latexmkrc (one CI host's sets $out_dir/$aux_dir to
+  # build/) would move the log out of reach and every check below would pass
+  # vacuously.
+  latexmk -norc -pdf -bibtex -interaction=nonstopmode -halt-on-error "$doc.tex" \
     >build.transcript 2>&1
   local build_rc=$?
 
@@ -81,6 +84,12 @@ check_one() {
       echo "----- build transcript (last 30 lines) -----"
       tail -n 30 build.transcript
       echo "---------------------------------------------"
+      status=1
+    fi
+
+    # 0) No log means nothing below can be judged: never pass by default.
+    if [ ! -f "$log" ]; then
+      echo "REJECTED ($doc): no $log was written, so the build cannot be judged."
       status=1
     fi
 

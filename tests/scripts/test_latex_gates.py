@@ -7,6 +7,7 @@ gate that rejects everything fails too.
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -18,13 +19,16 @@ PREAMBLE = "\\documentclass{article}\n\\begin{document}\n"
 END = "\n\\end{document}\n"
 
 
-def _run(script: Path, *args: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
+def _run(
+    script: Path, *args: str, cwd: Path | None = None, env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["bash", str(script), *args],
         capture_output=True,
         text=True,
         check=False,
         cwd=cwd,
+        env=env,
         timeout=300,
     )
 
@@ -85,6 +89,19 @@ def test_one_bad_root_fails_the_whole_run(tmp_path: Path, check_latex: Path) -> 
     assert result.returncode == 1, result.stdout
     assert "OK: doc compiled cleanly" in result.stdout
     assert "REJECTED (doc)" in result.stdout
+
+
+def test_user_latexmkrc_cannot_hide_warnings(tmp_path: Path, check_latex: Path) -> None:
+    """A ~/.latexmkrc that moves the log to build/ (as one CI host's does) must not blind the gate."""
+    home = tmp_path / "home"
+    home.mkdir()
+    (home / ".latexmkrc").write_text("$out_dir = 'build';\n$aux_dir = 'build';\n", encoding="utf-8")
+    doc_dir = tmp_path / "doc"
+    doc_dir.mkdir()
+    env = {**os.environ, "HOME": str(home)}
+    result = _run(check_latex, str(_doc(doc_dir, "See \\ref{nope}.")), env=env)
+    assert result.returncode == 1, result.stdout
+    assert "LaTeX Warning:" in result.stdout
 
 
 def test_missing_root_is_rejected(tmp_path: Path, check_latex: Path) -> None:
